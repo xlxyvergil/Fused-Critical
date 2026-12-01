@@ -45,10 +45,11 @@ repositories {
         }
     }
 
-    // 本地 maven：统一暴击核心（fusedcrit-core）由子项目 :fusedcrit-core:publish 发布到这里
+    // 统一暴击核心（fusedcrit-core）的 artifact 仓库：由独立仓库 xlxyvergil/fusedcrit-core 的 maven 分支
+    // 经 GitHub Pages 提供（artifactId 带 MC 版本，源码见该仓库对应分支）。
     maven {
-        name = "FusedCritLocal"
-        url = uri("${rootDir}/localrepo")
+        name = "FusedCritMaven"
+        url = uri("https://xlxyvergil.github.io/fusedcrit-core/")
         content {
             includeGroup "com.xlxyvergil"
         }
@@ -148,9 +149,9 @@ configurations {
 }
 
 dependencies {
-    // 统一暴击核心（独立 mod，源码见 ./fusedcrit-core）：先跑 :fusedcrit-core:publish 发布到仓库内 localrepo，
-    // 这里按坐标取生产 jar 由 jarJar 内嵌。版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
-    jarJar(implementation("com.xlxyvergil:fusedcrit-core:1.0.0")) {
+    // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core）：经坐标取生产 jar，由 jarJar 内嵌。
+    // 版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
+    jarJar(implementation("com.xlxyvergil:fusedcrit-core-1.21.1:1.0.0")) {
         version {
             strictly '[1.0,2.0)'
             prefer '1.0.0'
