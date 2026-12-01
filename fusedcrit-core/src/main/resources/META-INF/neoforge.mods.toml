@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GPL-3.0"
+issueTrackerURL="https://github.com/xlxyvergil/fused-critical/issues"
+
+[[mods]]
+modId="fusedcritical"
+version="1.0.0"
+displayName="Fused Critical Core"
+authors="xlxyvergil"
+description='''
+统一暴击核心。注册暴击率 / 暴击伤害属性并接管暴击结算，以 jar-in-jar 形式内嵌于宿主模组。
+自带配置与归一化的宿主模组请勿重复内嵌不同版本的核心。
+'''
+
+[[dependencies.fusedcritical]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.248,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fusedcritical]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"

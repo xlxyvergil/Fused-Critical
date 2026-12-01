@@ -1,7 +1,7 @@
 package com.xlxyvergil.fusedcritical.detect;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
 import com.xlxyvergil.fusedcritical.config.FusedConfig;
+import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -33,8 +33,8 @@ public final class CritAttributeDetector {
         final SortedSet<String> damage = new TreeSet<>();
         for (final Attribute attr : BuiltInRegistries.ATTRIBUTE) {
             final ResourceLocation key = BuiltInRegistries.ATTRIBUTE.getKey(attr);
-            // 跳过本模组自有属性（归 0 扫到自己会自噬）
-            if (key == null || FusedCritical.MODID.equals(key.getNamespace())) {
+            // 跳过核心注册的暴击属性（命名空间 fusedcritical：归 0 扫到自己会自噬）
+            if (key == null || CoreAttributes.CRIT_CHANCE.getId().getNamespace().equals(key.getNamespace())) {
                 continue;
             }
             final String path = key.getPath().toLowerCase(Locale.ROOT);

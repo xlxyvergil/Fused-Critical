@@ -51,6 +51,14 @@ Unifies and combines the critical chance / critical damage attributes provided b
     ordering="NONE"
     side="BOTH"
 
+# Required dependency: Fused Critical Core (crit attributes + settlement), embedded via jarJar
+[[dependencies.${mod_id}]]
+    modId="fusedcritical"
+    type="required"
+    versionRange="[1.0,2.0)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Optional dependency: Curios (re-normalize crit attributes when curios change)
 [[dependencies.${mod_id}]]
     modId="curios"

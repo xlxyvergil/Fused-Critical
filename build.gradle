@@ -45,6 +45,15 @@ repositories {
         }
     }
 
+    // 本地 maven：统一暴击核心（fusedcrit-core）由子项目 :fusedcrit-core:publish 发布到这里
+    maven {
+        name = "FusedCritLocal"
+        url = uri("${rootDir}/localrepo")
+        content {
+            includeGroup "com.xlxyvergil"
+        }
+    }
+
     // 本地 ./libs 目录：L2 Tabs / L2 Core 的发布 jar。
     // 这两个库没有可编程访问的公开坐标（Modrinth 上没有 L2 Tabs / L2 Core，CurseForge 只有网页下载），
     // 1.21.1 起 NeoForge 使用官方映射，jar 无需重映射，放进 ./libs 即可编译。
@@ -54,7 +63,8 @@ repositories {
 }
 
 base {
-    archivesName = mod_id
+    // 产物文件名用连字符（modid 是 fusedcrit_tuning，jar 名与 modid 无需一致）
+    archivesName = 'fusedcrit-tuning'
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
@@ -138,6 +148,15 @@ configurations {
 }
 
 dependencies {
+    // 统一暴击核心（独立 mod，源码见 ./fusedcrit-core）：先跑 :fusedcrit-core:publish 发布到仓库内 localrepo，
+    // 这里按坐标取生产 jar 由 jarJar 内嵌。版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
+    jarJar(implementation("com.xlxyvergil:fusedcrit-core:1.0.0")) {
+        version {
+            strictly '[1.0,2.0)'
+            prefer '1.0.0'
+        }
+    }
+
     // 可选依赖：Curios API（仅编译期）。兼容层监听 CurioChangeEvent，运行时由 ModList#isLoaded("curios") 守卫
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
@@ -174,7 +193,10 @@ tasks.named('processResources', ProcessResources).configure {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            from components.java
+            // 发布件必须是 jarJar 的 -all 包（含内嵌核心），普通 jar 只用于开发
+            afterEvaluate {
+                artifact tasks.named('jarJar')
+            }
         }
     }
     repositories {

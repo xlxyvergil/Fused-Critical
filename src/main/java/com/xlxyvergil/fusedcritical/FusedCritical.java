@@ -1,7 +1,6 @@
 package com.xlxyvergil.fusedcritical;
 
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.fusedcritical.attribute.FusedAttributes;
 import com.xlxyvergil.fusedcritical.compat.curios.CuriosCompat;
 import com.xlxyvergil.fusedcritical.config.ConfigSeeder;
 import com.xlxyvergil.fusedcritical.config.FusedConfig;
@@ -20,7 +19,8 @@ import org.slf4j.Logger;
 @Mod(FusedCritical.MODID)
 public class FusedCritical
 {
-    public static final String MODID = "fusedcritical";
+    // 宿主 modid：暴击属性由内嵌的 fusedcrit-core 注册，命名空间仍是 fusedcritical
+    public static final String MODID = "fusedcrit_tuning";
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public FusedCritical(IEventBus modEventBus, ModContainer modContainer)
@@ -30,12 +30,12 @@ public class FusedCritical
         // 自定义网络包注册（NeoForge 的 payload 体系在 RegisterPayloadHandlersEvent 中完成）
         modEventBus.addListener(NetworkHandler::register);
 
-        FusedAttributes.ATTRIBUTES.register(modEventBus);
         CritNormalizeAttachments.ATTACHMENTS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, FusedConfig.SPEC);
+        // 配置文件名沿用拆分前的 fusedcritical-common.toml，老玩家的配置不会因改名被重置
+        modContainer.registerConfig(ModConfig.Type.COMMON, FusedConfig.SPEC, "fusedcritical-common.toml");
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)
