@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.compat.curios;
+package com.xlxyvergil.fusedcrit_tuning.compat.curios;
 
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;

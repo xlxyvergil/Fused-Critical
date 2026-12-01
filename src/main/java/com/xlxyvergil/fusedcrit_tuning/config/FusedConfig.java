@@ -1,7 +1,7 @@
-package com.xlxyvergil.fusedcritical.config;
+package com.xlxyvergil.fusedcrit_tuning.config;
 
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
 import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

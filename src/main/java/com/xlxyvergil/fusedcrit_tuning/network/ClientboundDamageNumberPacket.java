@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.network;
+package com.xlxyvergil.fusedcrit_tuning.network;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;

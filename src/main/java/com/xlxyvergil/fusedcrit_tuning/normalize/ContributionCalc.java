@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.normalize;
+package com.xlxyvergil.fusedcrit_tuning.normalize;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;

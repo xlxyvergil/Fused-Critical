@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.detect;
+package com.xlxyvergil.fusedcrit_tuning.detect;
 
-import com.xlxyvergil.fusedcritical.config.FusedConfig;
+import com.xlxyvergil.fusedcrit_tuning.config.FusedConfig;
 import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

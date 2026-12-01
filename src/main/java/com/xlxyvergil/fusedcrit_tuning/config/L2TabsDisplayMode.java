@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.config;
+package com.xlxyvergil.fusedcrit_tuning.config;
 
 // L2 Tabs 属性面板中暴击率 / 暴击伤害的显示方式，对应配置项 l2TabsCritDisplayMode
 public enum L2TabsDisplayMode {

@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.normalize;
+package com.xlxyvergil.fusedcrit_tuning.normalize;
 
-import com.xlxyvergil.fusedcritical.config.FusedConfig;
+import com.xlxyvergil.fusedcrit_tuning.config.FusedConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

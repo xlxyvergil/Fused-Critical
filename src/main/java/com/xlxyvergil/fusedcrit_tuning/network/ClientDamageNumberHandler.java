@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.network;
+package com.xlxyvergil.fusedcrit_tuning.network;
 
-import com.xlxyvergil.fusedcritical.client.DamageNumberParticle;
+import com.xlxyvergil.fusedcrit_tuning.client.DamageNumberParticle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

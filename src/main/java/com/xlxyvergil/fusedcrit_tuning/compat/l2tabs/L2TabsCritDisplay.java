@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.compat.l2tabs;
+package com.xlxyvergil.fusedcrit_tuning.compat.l2tabs;
 
 import dev.xkmc.l2tabs.init.L2Tabs;
 import dev.xkmc.l2tabs.init.data.AttrDispEntry;
@@ -7,8 +7,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import com.xlxyvergil.fusedcritical.config.FusedConfig;
-import com.xlxyvergil.fusedcritical.config.L2TabsDisplayMode;
+import com.xlxyvergil.fusedcrit_tuning.config.FusedConfig;
+import com.xlxyvergil.fusedcrit_tuning.config.L2TabsDisplayMode;
 
 import java.util.Map;
 import java.util.Optional;

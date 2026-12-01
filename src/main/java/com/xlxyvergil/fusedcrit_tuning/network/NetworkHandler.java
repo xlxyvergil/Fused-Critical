@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.network;
+package com.xlxyvergil.fusedcrit_tuning.network;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;

@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.normalize;
+package com.xlxyvergil.fusedcrit_tuning.normalize;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
 import net.minecraft.resources.ResourceLocation;
 
 // 本模组硬编码修饰符 id（1.21.1 起 AttributeModifier 以 ResourceLocation 标识）：

@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.compat.l2tabs;
+package com.xlxyvergil.fusedcrit_tuning.compat.l2tabs;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;

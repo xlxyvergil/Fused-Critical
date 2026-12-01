@@ -1,11 +1,11 @@
-package com.xlxyvergil.fusedcritical;
+package com.xlxyvergil.fusedcrit_tuning;
 
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.fusedcritical.compat.curios.CuriosCompat;
-import com.xlxyvergil.fusedcritical.config.ConfigSeeder;
-import com.xlxyvergil.fusedcritical.config.FusedConfig;
-import com.xlxyvergil.fusedcritical.network.NetworkHandler;
-import com.xlxyvergil.fusedcritical.normalize.CritNormalizeAttachments;
+import com.xlxyvergil.fusedcrit_tuning.compat.curios.CuriosCompat;
+import com.xlxyvergil.fusedcrit_tuning.config.ConfigSeeder;
+import com.xlxyvergil.fusedcrit_tuning.config.FusedConfig;
+import com.xlxyvergil.fusedcrit_tuning.network.NetworkHandler;
+import com.xlxyvergil.fusedcrit_tuning.normalize.CritNormalizeAttachments;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;

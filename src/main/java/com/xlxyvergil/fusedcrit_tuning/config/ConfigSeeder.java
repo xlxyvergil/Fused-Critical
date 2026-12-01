@@ -1,7 +1,7 @@
-package com.xlxyvergil.fusedcritical.config;
+package com.xlxyvergil.fusedcrit_tuning.config;
 
 import com.mojang.logging.LogUtils;
-import com.xlxyvergil.fusedcritical.detect.CritAttributeDetector;
+import com.xlxyvergil.fusedcrit_tuning.detect.CritAttributeDetector;
 import org.slf4j.Logger;
 
 // 每次启动按属性注册表扫描结果覆写 critRateIds / critDamageIds。

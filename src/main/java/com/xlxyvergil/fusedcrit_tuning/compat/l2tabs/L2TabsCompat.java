@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.compat.l2tabs;
+package com.xlxyvergil.fusedcrit_tuning.compat.l2tabs;
 
 import net.minecraft.core.registries.Registries;
 import net.neoforged.fml.ModList;

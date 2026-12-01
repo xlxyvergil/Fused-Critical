@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.client;
+package com.xlxyvergil.fusedcrit_tuning.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.normalize;
+package com.xlxyvergil.fusedcrit_tuning.normalize;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;

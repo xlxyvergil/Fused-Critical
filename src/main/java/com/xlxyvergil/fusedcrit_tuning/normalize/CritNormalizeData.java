@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.normalize;
+package com.xlxyvergil.fusedcrit_tuning.normalize;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;

@@ -1,6 +1,6 @@
-package com.xlxyvergil.fusedcritical.compat.curios;
+package com.xlxyvergil.fusedcrit_tuning.compat.curios;
 
-import com.xlxyvergil.fusedcritical.normalize.NormalizeSyncEngine;
+import com.xlxyvergil.fusedcrit_tuning.normalize.NormalizeSyncEngine;
 import net.neoforged.bus.api.SubscribeEvent;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
 

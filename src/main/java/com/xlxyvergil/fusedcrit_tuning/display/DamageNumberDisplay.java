@@ -1,8 +1,8 @@
-package com.xlxyvergil.fusedcritical.display;
+package com.xlxyvergil.fusedcrit_tuning.display;
 
-import com.xlxyvergil.fusedcritical.FusedCritical;
-import com.xlxyvergil.fusedcritical.config.FusedConfig;
-import com.xlxyvergil.fusedcritical.network.NetworkHandler;
+import com.xlxyvergil.fusedcrit_tuning.FusedCritical;
+import com.xlxyvergil.fusedcrit_tuning.config.FusedConfig;
+import com.xlxyvergil.fusedcrit_tuning.network.NetworkHandler;
 import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
 import com.xlxyvergil.fusedcritcore.combat.CritSettlement;
 import net.minecraft.core.Holder;
