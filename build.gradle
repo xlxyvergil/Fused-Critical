@@ -167,7 +167,7 @@ dependencies {
 
     // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core）：经坐标取生产 jar，由 jarJar 内嵌。
     // 版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
-    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core-1.20.1:1.0.1"))) {
+    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core-1.20.1:1.0.2"))) {
         jarJar.ranged(it, "[1.0,2.0)")
     }
 
@@ -218,6 +218,9 @@ tasks.named('processResources', ProcessResources).configure {
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar).configure {
+    // 核心经 jarJar 内嵌，分发的永远只有内含核心的 jarJar 产物；
+    // 普通 jar 只是内部中间产物，直接挪出 build/libs，避免两者共处一个目录造成误用。
+    destinationDirectory = layout.buildDirectory.dir('intermediateJar')
     manifest {
         attributes([
                 'Specification-Title'     : fileName,
@@ -232,6 +235,11 @@ tasks.named('jar', Jar).configure {
 
     // This is the preferred method to reobfuscate your jar file
     finalizedBy 'reobfJar'
+}
+
+// 分发件：jarJar 产物不带分类器，就是 fusedcrit-tuning-<version>.jar
+tasks.named('jarJar').configure {
+    archiveClassifier = ''
 }
 
 // However if you are in a multi-project build, dev time needs unobfed jar files, so you can delay the obfuscation until publishing by doing:
