@@ -30,6 +30,14 @@ description='''${desc}'''
     ordering="NONE"
     side="BOTH"
 
+# 统一暴击核心：以 jar-in-jar 内嵌，属性与暴击结算都由它提供
+[[dependencies.${modid}]]
+    modId="fusedcritical"
+    mandatory=true
+    versionRange="[1.0,2.0)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[dependencies.${modid}]]
     modId="curios"
     mandatory=false

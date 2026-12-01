@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.compat.attributeslib;
+package com.xlxyvergil.fusedcritcore.attribute;
 
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;

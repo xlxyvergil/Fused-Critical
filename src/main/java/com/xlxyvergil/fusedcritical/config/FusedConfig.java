@@ -2,7 +2,7 @@ package com.xlxyvergil.fusedcritical.config;
 
 import com.mojang.logging.LogUtils;
 import com.xlxyvergil.fusedcritical.FusedCritical;
-import com.xlxyvergil.fusedcritical.attribute.FusedAttributes;
+import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraftforge.common.ForgeConfigSpec;
@@ -84,16 +84,16 @@ public final class FusedConfig {
             .defineListAllowEmpty("damageConversion", List.of(
                     "cataclysm:additional_critical_damage=0.01"), o -> o instanceof String);
 
-    // 归一接收方（暴击率）：收集到的暴击率修饰符全迁到该属性，默认本模组自有 crit_chance
+    // 归一接收方（暴击率）：收集到的暴击率修饰符全迁到该属性，默认核心注册的 crit_chance
     // 该属性自身会从源集合排除（不归 0、不收集），因此「排除某属性」等价「设为归一接收方」
     private static final ForgeConfigSpec.ConfigValue<? extends String> NORMALIZE_RATE_ID = BUILDER
             .comment("归一接收方（暴击率）：收集到的暴击率修饰符迁移到该属性上。默认 fusedcritical:crit_chance。")
-            .define("normalizeRateId", FusedCritical.MODID + ":crit_chance");
+            .define("normalizeRateId", CoreAttributes.CRIT_CHANCE.getId().toString());
 
-    // 归一接收方（暴击伤害）：同上，默认本模组自有 crit_damage
+    // 归一接收方（暴击伤害）：同上，默认核心注册的 crit_damage
     private static final ForgeConfigSpec.ConfigValue<? extends String> NORMALIZE_DAMAGE_ID = BUILDER
             .comment("归一接收方（暴击伤害）：收集到的暴击伤害修饰符迁移到该属性上。默认 fusedcritical:crit_damage。")
-            .define("normalizeDamageId", FusedCritical.MODID + ":crit_damage");
+            .define("normalizeDamageId", CoreAttributes.CRIT_DAMAGE.getId().toString());
 
     // 伤害数字总开关：默认关闭。关闭时本模组既不发送也不渲染任何伤害数字，交给其它伤害显示模组接管；
     // 只影响显示，暴击结算与属性归一化照常进行
@@ -199,7 +199,7 @@ public final class FusedConfig {
     // 解析归一接收方，非法 id 回退本模组自有属性
     public static Attribute normalizeRate() {
         if (cachedNormalizeRate == null) {
-            cachedNormalizeRate = resolve(normalizeRateId, FusedAttributes.CRIT_CHANCE.get());
+            cachedNormalizeRate = resolve(normalizeRateId, CoreAttributes.CRIT_CHANCE.get());
         }
         return cachedNormalizeRate;
     }
@@ -207,7 +207,7 @@ public final class FusedConfig {
     // 解析归一接收方，非法 id 回退本模组自有属性
     public static Attribute normalizeDamage() {
         if (cachedNormalizeDamage == null) {
-            cachedNormalizeDamage = resolve(normalizeDamageId, FusedAttributes.CRIT_DAMAGE.get());
+            cachedNormalizeDamage = resolve(normalizeDamageId, CoreAttributes.CRIT_DAMAGE.get());
         }
         return cachedNormalizeDamage;
     }

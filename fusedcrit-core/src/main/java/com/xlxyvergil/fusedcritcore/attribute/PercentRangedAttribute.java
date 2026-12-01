@@ -1,4 +1,4 @@
-package com.xlxyvergil.fusedcritical.compat.attributeslib;
+package com.xlxyvergil.fusedcritcore.attribute;
 
 import dev.shadowsoffire.attributeslib.api.IFormattableAttribute;
 import net.minecraft.network.chat.Component;

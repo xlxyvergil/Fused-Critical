@@ -136,6 +136,15 @@ repositories {
         }
     }
 
+    // 本地 maven：统一暴击核心（fusedcrit-core）由子项目 :fusedcrit-core:publish 发布到这里
+    maven {
+        name = "FusedCritLocal"
+        url = uri("${rootDir}/localrepo")
+        content {
+            includeGroup "com.xlxyvergil"
+        }
+    }
+
     // 本地 ./libs 目录：可选依赖 L2 Tabs 系列 jar（源码见 ck/L2Tabs-main，这里用发布 jar 编译）
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:flat_dir_resolver
     flatDir {
@@ -154,6 +163,12 @@ dependencies {
     // Optional dependency: Curios API (compileOnly). Compile against its CurioChangeEvent for the compat listener;
     // CurseForge 的 jar 需套 fg.deobf() 重映射到开发映射；运行时由 ModList#isLoaded("curios") 守卫。
     compileOnly fg.deobf("curse.maven:curios-309927:6418456")
+
+    // 统一暴击核心（独立 mod，源码见 ./fusedcrit-core）：先跑 :fusedcrit-core:publish 发布到仓库内 localrepo，
+    // 这里按坐标取生产 jar 由 jarJar 内嵌。版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
+    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core:1.0.0"))) {
+        jarJar.ranged(it, "[1.0,2.0)")
+    }
 
     // Optional dependency: L2 Tabs（数值面板显示替换）+ 其编译期依赖 L2 Library / L2 Serial（jar 放在 ./libs）
     // 发布 jar 为生产映射，需套 fg.deobf() 重映射；运行时由 ModList#isLoaded("l2tabs") 守卫
@@ -227,7 +242,11 @@ tasks.named('jar', Jar).configure {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            artifact jar
+            // 发布件必须是 jarJar 的 -all 包（含内嵌核心），普通 jar 只用于开发。
+            // jarJar 任务由 ForgeGradle 在评估后阶段创建，所以这里延迟解析。
+            afterEvaluate {
+                artifact tasks.named('jarJar')
+            }
         }
     }
     repositories {

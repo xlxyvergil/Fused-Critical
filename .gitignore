@@ -26,3 +26,10 @@ libs
 
 # Files from Forge MDK
 forge*changelog.txt
+
+### local maven (fusedcrit-core) ###
+# 校验和由 :fusedcrit-core:publish 生成，jar/pom/metadata 入库即可
+localrepo/**/*.md5
+localrepo/**/*.sha1
+localrepo/**/*.sha256
+localrepo/**/*.sha512

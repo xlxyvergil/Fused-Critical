@@ -1,6 +1,7 @@
 package com.xlxyvergil.fusedcritical.normalize;
 
 import com.xlxyvergil.fusedcritical.FusedCritical;
+import com.xlxyvergil.fusedcritcore.attribute.CoreAttributes;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -27,7 +28,8 @@ public final class CritNormalizeCapability {
     @SubscribeEvent
     public static void onAttach(AttachCapabilitiesEvent<Entity> event) {
         if (event.getObject() instanceof LivingEntity) {
-            final ResourceLocation key = ResourceLocation.tryParse(FusedCritical.MODID + ":crit_normalize");
+            // 能力 key 会随存档序列化，沿用拆分前的 fusedcritical:crit_normalize，避免老存档的迁移账本丢失
+            final ResourceLocation key = ResourceLocation.tryParse(CoreAttributes.CRIT_CHANCE.getId().getNamespace() + ":crit_normalize");
             if (key != null) {
                 event.addCapability(key, new Provider());
             }
