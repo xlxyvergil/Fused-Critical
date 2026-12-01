@@ -11,6 +11,3 @@ pluginManagement {
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
 }
-
-// 统一暴击核心：独立 mod 子项目，发布到仓库内 localrepo，由宿主以 jarJar 坐标依赖内嵌
-include 'fusedcrit-core'
