@@ -8,6 +8,7 @@ import com.xlxyvergil.fusedcritcore.event.CritSettledEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -16,19 +17,25 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 // 伤害数字显示：暴击结算由内嵌的 fusedcrit-core 在 LivingIncomingDamageEvent 完成并发出 CritSettledEvent，
 // 这里只负责记录档位 + 在 LivingDamageEvent.Post（护甲/吸收结算后的真实扣血）上发包。
+// 档位与「哪一次命中」配对：核心在事件里带上 DamageSource，MC 会把这个同一实例一路传给 LivingDamageEvent.Post，
+// 所以在同一个调用栈里按 (DamageSource 实例, 目标) 匹配是精确的，同 tick 内同一目标被多次命中也不会串号。
 // 显示受两层开关控制：damageNumberEnabled 总开关（默认关，交给其它伤害显示模组），
 // 以及「不显示伤害数字」实体列表（默认 dummmmmmy:target_dummy，由该实体自身显示）。
 // 两者都只拦截显示，暴击结算照常进行。
 @EventBusSubscriber(modid = FusedCritical.MODID)
 public final class DamageNumberDisplay {
 
-    // 已 roll 出的暴击等级，settle 记录、damage 读取后移除，按是否真暴击着色
-    private static final Map<Integer, Integer> PENDING_TIER = new HashMap<>();
+    // 待消费的档位：核心同步抛出后立刻登记，LivingDamageEvent.Post 消费后移除
+    private static final List<Pending> PENDING = new ArrayList<>();
+
+    // 上一次登记的刻，用于清掉「结算后被取消、等不到 LivingDamageEvent.Post」的残留
+    private static long lastTick = Long.MIN_VALUE;
 
     private DamageNumberDisplay() {}
 
@@ -39,10 +46,15 @@ public final class DamageNumberDisplay {
         if (target.level().isClientSide || isDamageNumberSuppressed(target)) {
             return;
         }
-        PENDING_TIER.put(target.getId(), event.getTier());
+        long tick = target.level().getGameTime();
+        if (tick != lastTick) {
+            PENDING.clear();
+            lastTick = tick;
+        }
+        PENDING.add(new Pending(event.getSource(), target.getId(), event.getTier()));
     }
 
-    // 只显示不结算：newDamage 是护甲/吸收结算后的真实扣血，颜色用刚记录的 tier
+    // 只显示不结算：newDamage 是护甲/吸收结算后的真实扣血，颜色用同一次命中登记的 tier
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDamage(LivingDamageEvent.Post event) {
         LivingEntity target = event.getEntity();
@@ -54,11 +66,15 @@ public final class DamageNumberDisplay {
         NetworkHandler.sendDamageNumber(target, event.getNewDamage(), resolveTier(target, event), attacker);
     }
 
-    // 优先用记录的 tier，没记录则按攻击者暴击率兜底
+    // 用同一次命中登记的 tier；没有登记（例如不是核心结算的伤害）则按攻击者暴击率兜底
     private static int resolveTier(LivingEntity target, LivingDamageEvent.Post event) {
-        Integer tier = PENDING_TIER.remove(target.getId());
-        if (tier != null) {
-            return tier;
+        DamageSource source = event.getSource();
+        for (Iterator<Pending> it = PENDING.iterator(); it.hasNext(); ) {
+            Pending pending = it.next();
+            if (pending.source() == source && pending.targetId() == target.getId()) {
+                it.remove();
+                return pending.tier();
+            }
         }
         return critColorTier(event);
     }
@@ -94,4 +110,7 @@ public final class DamageNumberDisplay {
         final Holder<Attribute> holder = BuiltInRegistries.ATTRIBUTE.wrapAsHolder(attr);
         return entity.getAttributes().hasAttribute(holder) ? entity.getAttribute(holder) : null;
     }
+
+    // 一次登记的档位：DamageSource 实例即「这一次命中」的身份，targetId 用于同源多目标（横扫、AoE）
+    private record Pending(DamageSource source, int targetId, int tier) {}
 }
