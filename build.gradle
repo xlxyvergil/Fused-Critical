@@ -167,7 +167,7 @@ dependencies {
 
     // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core）：经坐标取生产 jar，由 jarJar 内嵌。
     // 版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
-    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core-1.20.1:1.0.0"))) {
+    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core-1.20.1:1.0.1"))) {
         jarJar.ranged(it, "[1.0,2.0)")
     }
 
