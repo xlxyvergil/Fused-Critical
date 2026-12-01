@@ -7,6 +7,9 @@ plugins {
 
 group = modGroup
 
+// 构建产物尾部带上 MC 版本（与 1.21.1 分支保持一致）：fusedcrit-tuning-<mod_version>-<mc>.jar
+version = "${mod_version}-${minecraft_version}"
+
 base {
     archivesName = fileName
 }
@@ -206,7 +209,7 @@ tasks.named('processResources', ProcessResources).configure {
             minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
             forge_version: forge_version, forge_version_range: forge_version_range,
             loader_version_range: loader_version_range,
-            modid: modid, modName: modName, version: version,
+            modid: modid, modName: modName, version: mod_version,
             author: author, desc: desc,
     ]
     inputs.properties replaceProperties
