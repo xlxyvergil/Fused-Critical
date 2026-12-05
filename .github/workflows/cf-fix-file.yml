@@ -1,0 +1,63 @@
+name: CF Fix File Metadata (one-off)
+
+# 一次性维护：用 upload API 的 update-file 接口修正已上传文件的游戏版本标注
+# （2026-12 那次 1.20.1 发布只标了 Client，缺 Server）。用完即可删除本文件。
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: 'CurseForge file id'
+        required: true
+      minecraft_version:
+        description: 'Minecraft version name'
+        required: true
+        default: '1.20.1'
+      loader_name:
+        description: 'Mod loader name'
+        required: true
+        default: 'Forge'
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update file game versions
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          FILE_ID: ${{ inputs.file_id }}
+          MC: ${{ inputs.minecraft_version }}
+          LOADER: ${{ inputs.loader_name }}
+        run: |
+          set -euo pipefail
+          versions=$(curl -sS -m 120 -H "X-Api-Token: ${CURSEFORGE_TOKEN}" 'https://minecraft.curseforge.com/api/game/versions')
+          mc_id=$(printf '%s' "$versions" | jq -r --arg n "$MC" '[.[] | select(.name == $n)][0].id // empty')
+          loader_id=$(printf '%s' "$versions" | jq -r --arg n "$LOADER" '[.[] | select(.name == $n)][0].id // empty')
+          env_ids=$(printf '%s' "$versions" | jq -r '[.[] | select(.name == "Client" or .name == "Server") | .id] | unique | join(",")')
+          echo "mc_id=${mc_id} loader_id=${loader_id} env_ids=${env_ids}"
+          if [ -z "$mc_id" ] || [ -z "$loader_id" ] || [ -z "$env_ids" ]; then
+            echo '::error::could not resolve game version ids'
+            exit 1
+          fi
+          meta=$(jq -n --argjson fid "$FILE_ID" --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson eids "[$env_ids]" \
+            '{fileID:$fid, gameVersions:([$mid,$lid] + $eids)}')
+          meta_file=$(mktemp)
+          printf '%s' "$meta" > "$meta_file"
+          echo "metadata: $meta"
+          http=$(curl -sS -m 300 -o /tmp/cf.json -w '%{http_code}' -X POST \
+            "https://minecraft.curseforge.com/api/projects/1678871/update-file" \
+            -H "X-Api-Token: ${CURSEFORGE_TOKEN}" \
+            -F "metadata=<${meta_file}")
+          echo "HTTP ${http}"
+          cat /tmp/cf.json; echo
+          if [ "$http" != "200" ]; then echo '::error::update-file failed'; exit 1; fi
+      - name: Verify public metadata
+        env:
+          FILE_ID: ${{ inputs.file_id }}
+        run: |
+          set -euo pipefail
+          sleep 15
+          curl -sS -m 60 "https://www.curseforge.com/api/v1/mods/1678871/files/${FILE_ID}" \
+            | jq '{id: .data.id, name: .data.displayName, gameVersions: .data.gameVersions, status: .data.status}'
