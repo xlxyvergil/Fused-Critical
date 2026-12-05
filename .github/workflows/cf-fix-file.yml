@@ -1,20 +1,25 @@
 name: CF Fix File Metadata (one-off)
 
-# 一次性维护：用 upload API 的 update-file 接口修正已上传文件的游戏版本标注
-# （2026-12 那次 1.20.1 发布只标了 Client，缺 Server）。用完即可删除本文件。
+# 一次性维护：用 upload API 的 update-file 接口修正已上传文件的游戏版本标注；
+# 顺带试探传统 API 是否支持删除文件（官方文档只写了 update-file）。
+# 用完即可删除本文件。
 on:
   workflow_dispatch:
     inputs:
+      action:
+        description: 'update | delete'
+        required: true
+        default: 'update'
       file_id:
         description: 'CurseForge file id'
         required: true
       minecraft_version:
         description: 'Minecraft version name'
-        required: true
+        required: false
         default: '1.20.1'
       loader_name:
         description: 'Mod loader name'
-        required: true
+        required: false
         default: 'Forge'
 
 permissions:
@@ -25,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Update file game versions
+        if: inputs.action == 'update'
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           FILE_ID: ${{ inputs.file_id }}
@@ -53,7 +59,31 @@ jobs:
           echo "HTTP ${http}"
           cat /tmp/cf.json; echo
           if [ "$http" != "200" ]; then echo '::error::update-file failed'; exit 1; fi
+
+      - name: Try delete file
+        if: inputs.action == 'delete'
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          FILE_ID: ${{ inputs.file_id }}
+        run: |
+          set +e
+          for url in \
+            "https://minecraft.curseforge.com/api/projects/1678871/files/${FILE_ID}" \
+            "https://minecraft.curseforge.com/api/projects/1678871/delete-file" \
+            "https://www.curseforge.com/api/projects/1678871/files/${FILE_ID}" ; do
+            : > /tmp/out
+            code=$(curl -sS -m 60 -o /tmp/out -w '%{http_code}' -X DELETE "$url" -H "X-Api-Token: ${CURSEFORGE_TOKEN}")
+            echo "DELETE ${url} -> HTTP ${code}"
+            head -c 300 /tmp/out; echo
+          done
+          code=$(curl -sS -m 60 -o /tmp/out -w '%{http_code}' -X DELETE \
+            "https://api.curseforge.com/v1/mods/1678871/files/${FILE_ID}" \
+            -H "x-api-key: ${CURSEFORGE_TOKEN}")
+          echo "DELETE official v1 -> HTTP ${code}"
+          head -c 300 /tmp/out; echo
+
       - name: Verify public metadata
+        if: inputs.action == 'update'
         env:
           FILE_ID: ${{ inputs.file_id }}
         run: |
