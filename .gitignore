@@ -21,8 +21,13 @@ build
 eclipse
 run
 
-# 本地可选依赖 jar（L2 Tabs / L2 Library / L2 Serial），仅用于本地编译，不入库
-libs
+# 本地可选依赖 jar（L2 Tabs / L2 Library / L2 Serial / Apothic Attributes）
+# 这些 jar 只有 CurseForge 网页下载、无公开 maven 坐标，为了让 clone 下来和 CI 都能直接构建，随仓库一起提交
+libs/*
+!libs/l2tabs-*.jar
+!libs/l2library-*.jar
+!libs/l2serial-*.jar
+!libs/ApothicAttributes-*.jar
 
 # Files from Forge MDK
 forge*changelog.txt
