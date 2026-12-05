@@ -257,15 +257,19 @@ jobs:
           versions=$(curl -sS -m 120 -H "X-Api-Token: ${CURSEFORGE_TOKEN}" 'https://minecraft.curseforge.com/api/game/versions')
           mc_id=$(printf '%s' "$versions" | jq -r --arg n "$mc" '[.[] | select(.name == $n)][0].id // empty')
           loader_id=$(printf '%s' "$versions" | jq -r --arg n "$loader_name" '[.[] | select(.name == $n)][0].id // empty')
-          env_id=$(printf '%s' "$versions" | jq -r '[.[] | select(.name == "Client and Server")][0].id // empty')
-          if [ -z "$env_id" ]; then env_id=$(printf '%s' "$versions" | jq -r '[.[] | select(.name == "Client")][0].id // empty'); fi
-          if [ -z "$mc_id" ] || [ -z "$loader_id" ] || [ -z "$env_id" ]; then
+          # 客户端 + 服务端都要标上：只勾 "Client" 会让 CurseForge 把文件标成仅客户端，
+          # 装服务端整合包时被过滤掉。versions 里通常有 Client / Server 两条独立条目，两条都取。
+          env_ids=$(printf '%s' "$versions" | jq -r '[.[] | select(.name == "Client" or .name == "Server") | .id] | unique | join(",")')
+          if [ -z "$env_ids" ]; then
+            env_ids=$(printf '%s' "$versions" | jq -r '[.[] | select(.name == "Client and Server")][0].id // empty')
+          fi
+          if [ -z "$mc_id" ] || [ -z "$loader_id" ] || [ -z "$env_ids" ]; then
             echo "::error::could not resolve CurseForge game version ids for ${mc} / ${loader_name} / environment"
             exit 1
           fi
           meta=$(jq -n --arg cl "$changelog" --arg name "$file_name" --arg rt "$release_type" \
-            --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson eid "$env_id" \
-            '{changelog:$cl, changelogType:"markdown", displayName:$name, gameVersions:[$mid,$lid,$eid], releaseType:$rt, isMarkedForManualRelease:false}')
+            --argjson mid "$mc_id" --argjson lid "$loader_id" --argjson eids "[$env_ids]" \
+            '{changelog:$cl, changelogType:"markdown", displayName:$name, gameVersions:([$mid,$lid] + $eids), releaseType:$rt, isMarkedForManualRelease:false}')
           meta_file=$(mktemp)
           printf '%s' "$meta" > "$meta_file"
           upload() {
