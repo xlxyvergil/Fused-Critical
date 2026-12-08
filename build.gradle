@@ -151,8 +151,8 @@ configurations {
 dependencies {
     // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core，已发布到 CurseForge）：
     // 不再 jarJar 内嵌，改为按 CurseForge 坐标编译；运行时由玩家另行安装（neoforge.mods.toml 里 fusedcritical 为 required）。
-    // 10120559 = CurseForge 文件 fusedcrit-core-1.0.3-1.21.1.jar
-    implementation "curse.maven:fused-critical-core-1859610:10120559"
+    // 10135847 = CurseForge 文件 fusedcrit-core-1.0.3-1.21.1.jar
+    implementation "curse.maven:fused-critical-core-1859610:10135847"
 
     // 可选依赖：Curios API（仅编译期）。兼容层监听 CurioChangeEvent，运行时由 ModList#isLoaded("curios") 守卫
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
