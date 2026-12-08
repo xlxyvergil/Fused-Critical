@@ -1,5 +1,10 @@
 # 更新记录
 
+## 1.1.3
+
+- 依赖的核心升到 `fusedcritical` 1.0.4（CurseForge 文件 10136355）：核心显示名改为 `Fused Critical`，仓库更名为 `xlxyvergil/Fused-Critical-Core`
+- 本模组没有任何行为变化，属性 id、配置、伤害数字逻辑均未改动
+
 ## 1.1.2
 
 - `neoforge.mods.toml` 里的注释改为英文，模组元数据不再包含中文

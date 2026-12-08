@@ -1,4 +1,4 @@
-# Fused Critical
+# Fused Critical Tuning
 
 把多个模组各自实现的「暴击率 / 暴击伤害」属性，合并成一套统一的暴击系统。
 
