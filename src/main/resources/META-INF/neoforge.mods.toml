@@ -51,7 +51,7 @@ Unifies and combines the critical chance / critical damage attributes provided b
     ordering="NONE"
     side="BOTH"
 
-# Required dependency: Fused Critical Core (crit attributes + settlement), embedded via jarJar
+# Required dependency: Fused Critical Core (crit attributes + settlement), a separate CurseForge mod
 [[dependencies.${mod_id}]]
     modId="fusedcritical"
     type="required"

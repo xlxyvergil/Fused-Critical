@@ -45,13 +45,13 @@ repositories {
         }
     }
 
-    // 统一暴击核心（fusedcrit-core）的 artifact 仓库：由独立仓库 xlxyvergil/fusedcrit-core 的 maven 分支
-    // 经 GitHub Pages 提供（artifactId 带 MC 版本，源码见该仓库对应分支）。
+    // CurseForge Maven：统一暴击核心（fused-critical-core）在这里取。
+    // 1.21.1 起 NeoForge 生产 jar 就是官方映射，无需重映射，直接按坐标编译。
     maven {
-        name = "FusedCritMaven"
-        url = uri("https://xlxyvergil.github.io/fusedcrit-core/")
+        name = "CurseForge"
+        url = "https://www.cursemaven.com"
         content {
-            includeGroup "com.xlxyvergil"
+            includeGroup "curse.maven"
         }
     }
 
@@ -149,14 +149,10 @@ configurations {
 }
 
 dependencies {
-    // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core）：经坐标取生产 jar，由 jarJar 内嵌。
-    // 版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
-    jarJar(implementation("com.xlxyvergil:fusedcrit-core-1.21.1:1.0.2")) {
-        version {
-            strictly '[1.0,2.0)'
-            prefer '1.0.2'
-        }
-    }
+    // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core，已发布到 CurseForge）：
+    // 不再 jarJar 内嵌，改为按 CurseForge 坐标编译；运行时由玩家另行安装（neoforge.mods.toml 里 fusedcritical 为 required）。
+    // 10120559 = CurseForge 文件 fusedcrit-core-1.0.3-1.21.1.jar
+    implementation "curse.maven:fused-critical-core-1859610:10120559"
 
     // 可选依赖：Curios API（仅编译期）。兼容层监听 CurioChangeEvent，运行时由 ModList#isLoaded("curios") 守卫
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -194,9 +190,9 @@ tasks.named('processResources', ProcessResources).configure {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            // 发布件必须是 jarJar 的 -all 包（含内嵌核心），普通 jar 只用于开发
+            // 发布件就是普通 jar（核心已不再内嵌）
             afterEvaluate {
-                artifact tasks.named('jarJar')
+                artifact tasks.named('jar')
             }
         }
     }
