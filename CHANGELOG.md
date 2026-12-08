@@ -1,5 +1,16 @@
 # 更新记录
 
+## 1.1.1
+
+### 重要：核心改由 CurseForge 独立分发，本模组不再内嵌
+
+从这一版起，`fusedcritical`（Fused Critical Core）不再以 jar-in-jar 形式塞进本模组，改为独立的 CurseForge 模组。
+
+- **必须同时安装 Fused Critical Core**，只装本模组会被 FML 以「缺少依赖 fusedcritical」拒绝加载；在 CurseForge 客户端里安装本模组会自动带上核心
+- 依赖方式改为 `curse.maven:fused-critical-core-1859610:10120559`（编译期按 CurseForge 坐标取，运行时由玩家自己那份核心提供），核心同时从 1.0.2 升到 1.0.3
+- 本模组 jar 体积相应回落（核心的类与 lang 不再重复打包），属性 id、lang 键、配置文件名一概不变，老存档与老配置无需迁移
+- 升级时若 Launcher 只替换了本模组，请确认 `mods/` 里有一份 `fusedcrit-core-*.jar`
+
 ## 1.0.9
 
 ### 修复：`critRateIds` / `critDamageIds` 一直是空的
