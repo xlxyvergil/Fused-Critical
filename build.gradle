@@ -139,16 +139,6 @@ repositories {
         }
     }
 
-    // 统一暴击核心（fusedcrit-core）的 artifact 仓库：由独立仓库 xlxyvergil/fusedcrit-core 的 maven 分支
-    // 经 GitHub Pages 提供（artifactId 带 MC 版本，源码见该仓库对应分支）。
-    maven {
-        name = "FusedCritMaven"
-        url = uri("https://xlxyvergil.github.io/fusedcrit-core/")
-        content {
-            includeGroup "com.xlxyvergil"
-        }
-    }
-
     // 本地 ./libs 目录：可选依赖 L2 Tabs 系列 jar（源码见 ck/L2Tabs-main，这里用发布 jar 编译）
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:flat_dir_resolver
     flatDir {
@@ -168,11 +158,10 @@ dependencies {
     // CurseForge 的 jar 需套 fg.deobf() 重映射到开发映射；运行时由 ModList#isLoaded("curios") 守卫。
     compileOnly fg.deobf("curse.maven:curios-309927:6418456")
 
-    // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core）：经坐标取生产 jar，由 jarJar 内嵌。
-    // 版本范围是 jarJar 的硬性要求，且保证多个使用方之间只加载一份。
-    jarJar(implementation(fg.deobf("com.xlxyvergil:fusedcrit-core-1.20.1:1.0.3"))) {
-        jarJar.ranged(it, "[1.0,2.0)")
-    }
+    // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core，已发布到 CurseForge）：
+    // 不再 jarJar 内嵌，改为按 CurseForge 坐标编译；运行时由玩家另行安装（mods.toml 里 fusedcritical 为 required）。
+    // 10120599 = CurseForge 文件 fusedcrit-core-1.0.3-1.20.1.jar
+    implementation fg.deobf("curse.maven:fused-critical-core-1859610:10120599")
 
     // Optional dependency: L2 Tabs（数值面板显示替换）+ 其编译期依赖 L2 Library / L2 Serial（jar 放在 ./libs）
     // 发布 jar 为生产映射，需套 fg.deobf() 重映射；运行时由 ModList#isLoaded("l2tabs") 守卫
@@ -225,9 +214,7 @@ tasks.named('processResources', ProcessResources).configure {
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar).configure {
-    // 核心经 jarJar 内嵌，分发的永远只有内含核心的 jarJar 产物；
-    // 普通 jar 只是内部中间产物，直接挪出 build/libs，避免两者共处一个目录造成误用。
-    destinationDirectory = layout.buildDirectory.dir('intermediateJar')
+    // 核心已改为独立 CurseForge 依赖，不再内嵌，build/libs 里的普通 jar 就是分发件。
     manifest {
         attributes([
                 'Specification-Title'     : fileName,
@@ -244,9 +231,12 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
-// 分发件：jarJar 产物不带分类器，就是 fusedcrit-tuning-<version>.jar
-tasks.named('jarJar').configure {
-    archiveClassifier = ''
+// 不再内嵌核心，jarJar 任务残留会让 build/libs 多出一个无意义的 -all jar，直接关掉。
+// jarJar 任务由 ForgeGradle 在评估后阶段创建，这里延迟解析。
+afterEvaluate {
+    tasks.named('jarJar').configure {
+        enabled = false
+    }
 }
 
 // However if you are in a multi-project build, dev time needs unobfed jar files, so you can delay the obfuscation until publishing by doing:
@@ -258,10 +248,9 @@ tasks.named('jarJar').configure {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            // 发布件必须是 jarJar 的 -all 包（含内嵌核心），普通 jar 只用于开发。
-            // jarJar 任务由 ForgeGradle 在评估后阶段创建，所以这里延迟解析。
+            // 发布件就是普通 jar（核心已不在内嵌，不再需要 jarJar 产物）。
             afterEvaluate {
-                artifact tasks.named('jarJar')
+                artifact tasks.named('jar')
             }
         }
     }
