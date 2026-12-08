@@ -161,7 +161,7 @@ dependencies {
     // 统一暴击核心（独立 mod，源码见 xlxyvergil/fusedcrit-core，已发布到 CurseForge）：
     // 不再 jarJar 内嵌，改为按 CurseForge 坐标编译；运行时由玩家另行安装（mods.toml 里 fusedcritical 为 required）。
     // 10135889 = CurseForge 文件 fusedcrit-core-1.0.3-1.20.1.jar
-    implementation fg.deobf("curse.maven:fused-critical-core-1859610:10135889")
+    implementation fg.deobf("curse.maven:fused-critical-1859610:10135889")
 
     // Optional dependency: L2 Tabs（数值面板显示替换）+ 其编译期依赖 L2 Library / L2 Serial（jar 放在 ./libs）
     // 发布 jar 为生产映射，需套 fg.deobf() 重映射；运行时由 ModList#isLoaded("l2tabs") 守卫
