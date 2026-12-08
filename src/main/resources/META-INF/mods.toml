@@ -30,7 +30,7 @@ description='''${desc}'''
     ordering="NONE"
     side="BOTH"
 
-# 统一暴击核心（fusedcritical，独立 CurseForge mod）：属性与暴击结算都由它提供，玩家需另行安装
+# Unified crit core (fusedcritical, a standalone CurseForge mod): provides both attributes and the crit settlement; players install it separately
 [[dependencies.${modid}]]
     modId="fusedcritical"
     mandatory=true
